@@ -1,0 +1,53 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import org.junit.Assert;
+import org.junit.Test;
+
+public class StackTest {
+   public StackTest() {
+   }
+
+   @Test
+   public void testPushAndPopInteger() {
+      MyStack var1 = new MyStack();
+      var1.push(10);
+      var1.push(20);
+      var1.push(30);
+      Assert.assertEquals(30, var1.pop());
+      Assert.assertEquals(20, var1.pop());
+      Assert.assertEquals(10, var1.pop());
+      Assert.assertTrue(var1.isEmpty());
+   }
+
+   @Test
+   public void testPushAndPopString() {
+      MyStack var1 = new MyStack();
+      var1.push("Hello");
+      var1.push("World");
+      Assert.assertEquals("World", var1.pop());
+      Assert.assertEquals("Hello", var1.pop());
+      Assert.assertTrue(var1.isEmpty());
+   }
+
+   @Test
+   public void testSize() {
+      MyStack var1 = new MyStack();
+      Assert.assertEquals(0L, (long)var1.size());
+      var1.push(1);
+      var1.push(2);
+      Assert.assertEquals(2L, (long)var1.size());
+      var1.pop();
+      Assert.assertEquals(1L, (long)var1.size());
+   }
+
+   @Test
+   public void testStackWithObjects() {
+      MyStack var1 = new MyStack();
+      Person var2 = new Person("Alice", 25);
+      Person var3 = new Person("Bob", 30);
+      var1.push(var2);
+      var1.push(var3);
+      Assert.assertEquals(var3, var1.pop());
+      Assert.assertEquals(var2, var1.pop());
+      Assert.assertTrue(var1.isEmpty());
+   }
+}
